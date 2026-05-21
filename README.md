@@ -59,3 +59,7 @@ http://localhost:4200
 
 ## 👨‍💻 Author
 Vineel Ragireddy — [GitHub](https://github.com/vin9780)
+
+## 🌐 Live Demo
+👉 Frontend: **https://vin9780.github.io/insurance-frontend**
+👉 Swagger UI (local): **http://localhost:8080/swagger-ui/index.html**
