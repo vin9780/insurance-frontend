@@ -1,0 +1,33 @@
+<div class="container">
+  <div class="card">
+    <div class="page-header">
+      <h2>👥 Customer Management</h2>
+      <button class="btn-primary" (click)="addCustomer()">+ Add Customer</button>
+    </div>
+    <table>
+      <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Age</th>
+        <th>Actions</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let customer of customers">
+        <td><strong>#{{ customer.id }}</strong></td>
+        <td>{{ customer.name }}</td>
+        <td>{{ customer.email }}</td>
+        <td>{{ customer.phone }}</td>
+        <td>{{ customer.age }} yrs</td>
+        <td>
+          <button class="btn-success" (click)="viewPolicies(customer.id!)">📋 Policies</button>
+          <button class="btn-danger" (click)="deleteCustomer(customer.id!)">🗑 Delete</button>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

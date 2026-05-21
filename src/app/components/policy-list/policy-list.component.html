@@ -1,0 +1,49 @@
+<div class="container">
+  <div class="card">
+    <div class="page-header">
+      <h2>📋 Policy Management</h2>
+      <div>
+        <button class="btn-secondary" (click)="goBack()" style="margin-right:10px;">← Back</button>
+        <button class="btn-primary" (click)="addPolicy()">+ Add Policy</button>
+      </div>
+    </div>
+    <table>
+      <thead>
+      <tr>
+        <th>ID</th>
+        <th>Policy Number</th>
+        <th>Type</th>
+        <th>Premium</th>
+        <th>Status</th>
+        <th>Start Date</th>
+        <th>End Date</th>
+        <th>Actions</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let policy of policies">
+        <td><strong>#{{ policy.id }}</strong></td>
+        <td>{{ policy.policyNumber }}</td>
+        <td>{{ policy.policyType }}</td>
+        <td><strong>${{ policy.premium }}</strong>/mo</td>
+        <td>
+            <span [ngClass]="{
+              'status-active': policy.status === 'ACTIVE',
+              'status-cancelled': policy.status === 'CANCELLED',
+              'status-expired': policy.status === 'EXPIRED'
+            }">{{ policy.status }}</span>
+        </td>
+        <td>{{ policy.startDate }}</td>
+        <td>{{ policy.endDate }}</td>
+        <td>
+          <button class="btn-danger"
+                  (click)="cancelPolicy(policy.id!)"
+                  [disabled]="policy.status === 'CANCELLED'">
+            Cancel
+          </button>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

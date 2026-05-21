@@ -1,0 +1,27 @@
+<div class="form-card">
+  <h2>📝 Add New Policy</h2>
+  <br>
+  <div class="form-group">
+    <label>Policy Number</label>
+    <input type="text" [(ngModel)]="policy.policyNumber" placeholder="e.g. POL-003">
+  </div>
+  <div class="form-group">
+    <label>Policy Type</label>
+    <select [(ngModel)]="policy.policyType">
+      <option value="HEALTH">🏥 HEALTH</option>
+      <option value="LIFE">❤️ LIFE</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label>Start Date</label>
+    <input type="date" [(ngModel)]="policy.startDate">
+  </div>
+  <div class="form-group">
+    <label>End Date</label>
+    <input type="date" [(ngModel)]="policy.endDate">
+  </div>
+  <div class="form-actions">
+    <button class="btn-primary" (click)="savePolicy()">💾 Save Policy</button>
+    <button class="btn-secondary" (click)="cancel()">Cancel</button>
+  </div>
+</div>
